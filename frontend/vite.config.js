@@ -18,12 +18,14 @@ export default defineConfig({
     })
   ],
   server: {
-    port: 3001
+    port: 3001,
+    historyApiFallback: true,
   },
   optimizeDeps: {
     include: ['react-pdf', 'pdfjs-dist']
   },
   resolve: {
+    dedupe: ['react', 'react-dom'],
     alias: {
       react: path.resolve('./node_modules/react'),
       'react-dom': path.resolve('./node_modules/react-dom'),

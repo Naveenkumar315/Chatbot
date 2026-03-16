@@ -4,12 +4,15 @@ import { useUIStore } from "../chat/store/ui.store";
 import files from "../../file";
 import axios from "axios";
 
-import "react-pdf/dist/Page/AnnotationLayer.css";
-import "react-pdf/dist/Page/TextLayer.css";
+// import "react-pdf/dist/Page/AnnotationLayer.css";
+// import "react-pdf/dist/Page/TextLayer.css";
 import { useSettingsStore } from "../chat/store/settings.store";
 
 // Worker from public folder
-pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+// pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+
+pdfjs.GlobalWorkerOptions.workerSrc =
+    "https://unpkg.com/pdfjs-dist@5.4.296/build/pdf.worker.mjs";
 
 const PDFPanel = () => {
     const { closePanel, backToSource, pdfData } = useUIStore();
@@ -31,6 +34,8 @@ const PDFPanel = () => {
                 const fullPath = pdfData.fullpath;
                 const filename = fullPath.split(/[/\\]/).pop();
                 const directory = fullPath.replace(/[/\\][^/\\]+$/, "");
+                console.log(`${import.meta.env.VITE_BACKEND_URL}/api/pdf`);
+                console.log({ directory, filename });
 
                 const response = await axios.get(
                     `${import.meta.env.VITE_BACKEND_URL}/api/pdf`,
@@ -44,6 +49,8 @@ const PDFPanel = () => {
 
 
                 objectUrl = URL.createObjectURL(response.data);
+                console.log("PDF Blob URL:", objectUrl);
+
                 setPdfBlobUrl(objectUrl);
 
                 // Reset zoom + page on new PDF
@@ -181,13 +188,13 @@ const PDFPanel = () => {
             </div>
 
             {/* PDF VIEWER - Strictly contained with no layout influence */}
-            <div className={`flex-1 overflow-auto  w-full min-h-0 ${theme === "light" ? "bg-gray-100" : "bg-bg-dark-main"}`} style={{ contain: 'strict' }}>
-                <div className="flex justify-center items-start py-6">
+            {/* PDF VIEWER */}
+            <div
+                className={`flex-1 overflow-auto w-full min-h-0 ${theme === "light" ? "bg-gray-100" : "bg-bg-dark-main"}`}
+            >
+                <div style={{ display: 'inline-block', minWidth: '100%', textAlign: 'center', padding: '24px 0' }}>
                     {pdfBlobUrl && (
-                        <Document
-                            file={pdfBlobUrl}
-                            onLoadSuccess={onLoadSuccess}
-                        >
+                        <Document file={pdfBlobUrl} onLoadSuccess={onLoadSuccess}>
                             <Page
                                 pageNumber={pageNumber}
                                 scale={scale}

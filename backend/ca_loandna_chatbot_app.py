@@ -134,6 +134,7 @@ async def chatbot_query(req: QueryRequest, conn=Depends(get_db)):
     print("Question received:", req.question)
     question = req.question
     country = (req.country or "").strip().upper()
+    print("country", country)
     user_email = req.user_email
 
     # Decide which index to use based on country
@@ -165,7 +166,7 @@ async def chatbot_query(req: QueryRequest, conn=Depends(get_db)):
     conn.commit()
 
     # Build a query engine for the chosen index
-    query_engine = active_index.as_query_engine(llm=llm)
+    query_engine = active_index.as_query_engine(llm=llm, similarity_top_k=10)
 
     # Measure overall time
     overall_start = time.time()
@@ -173,7 +174,7 @@ async def chatbot_query(req: QueryRequest, conn=Depends(get_db)):
     # 1️⃣ Retrieval (embeddings done internally)
     embed_start = time.time()
     retrieved_docs = active_index.as_retriever(
-        similarity_top_k=3).retrieve(question)
+        similarity_top_k=10).retrieve(question)
     embed_end = time.time()
 
     print(
@@ -229,6 +230,7 @@ async def chatbot_query(req: QueryRequest, conn=Depends(get_db)):
 @app.get("/api/pdf")
 async def get_pdf(directory: str, filename: str):
     # strips "../../", keeps only "file.pdf"
+    print(f"Requested PDF - Directory: {directory}, Filename: {filename}")
     safe_filename = Path(filename).name
     safe_directory = Path(directory).resolve()  # resolves directory
 

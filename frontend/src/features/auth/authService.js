@@ -6,6 +6,9 @@ export const signupUser = async (data) => {
 };
 
 export const loginUser = async (data) => {
+    console.log(`login User: ${import.meta.env.VITE_BACKEND_URL}/api/auth/login`);
+    console.log(`${API}/api/auth/login`);
+
     const response = await API.post("/auth/login", data);
     return response.data;
 };
