@@ -90,7 +90,7 @@ const PDFPanel = () => {
         setPageNumber((p) => Math.min(p + 1, numPages || 1));
 
     return (
-        <div className="flex flex-col h-full bg-white w-full max-w-full overflow-hidden">
+        <div className={`flex flex-col h-full ${theme === "light" ? "bg-white" : "bg-bg-dark-header"} w-full max-w-full overflow-hidden`}>
 
             {/* HEADER */}
             <div className={`flex justify-between items-center px-4 py-2 border-b flex-shrink-0

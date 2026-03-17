@@ -68,7 +68,7 @@ const Header = () => {
                     <button
                         onClick={() => setCountry("India")}
                         className={`flex-1 flex items-center justify-center transition cursor-pointer
-                    ${country === "India" ? "bg-bg-light" : "bg-white"}
+                    ${country === "India" ? "bg-bg-light" : theme === "light" ? "bg-white" : "bg-bg-dark-header"}
                     `}
                     >
                         <img src={files.IN} className="h-5" />
@@ -77,7 +77,7 @@ const Header = () => {
                     <button
                         onClick={() => setCountry("US")}
                         className={`flex-1 flex items-center justify-center transition cursor-pointer
-                        ${country === "US" ? "bg-bg-light" : "bg-white"}
+                        ${country === "US" ? "bg-bg-light" : theme === "light" ? "bg-white" : "bg-bg-dark-header"}
                     `}
                     >
                         <img src={files.US} className="h-5" />

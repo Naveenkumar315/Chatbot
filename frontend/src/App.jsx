@@ -27,7 +27,7 @@ function App() {
         </Route>
         <Route path="/sso" element={<SSO />} />
 
-        <Route element={<ProtectedRoute />}>
+        <Route >
           <Route element={<AppLayout />}>
             <Route path="/chat" element={<ChatPage />} />
           </Route>

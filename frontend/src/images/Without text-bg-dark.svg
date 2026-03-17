@@ -37,7 +37,7 @@
 <path d="M438.345 25.015C445.211 22.9147 449.453 14.054 447.82 5.22421C446.187 -3.60561 439.297 -9.06096 432.431 -6.96066C425.566 -4.86035 421.324 4.00027 422.957 12.8301C424.59 21.6599 431.48 27.1153 438.345 25.015Z" fill="url(#paint23_radial_3_2582)" style="mix-blend-mode:color-dodge"/>
 <path d="M1074.54 96.2047C1079.97 94.5407 1083.34 87.5203 1082.04 80.5244C1080.75 73.5284 1075.29 69.2061 1069.85 70.8702C1064.41 72.5343 1061.05 79.5546 1062.34 86.5506C1063.64 93.5465 1069.1 97.8688 1074.54 96.2047Z" fill="url(#paint24_radial_3_2582)" style="mix-blend-mode:color-dodge"/>
 </g>
-<path d="M1824 0H1822V400H1824H1826V0H1824ZM0 400H2V0H0H-2V400H0Z" fill="#303030" mask="url(#path-1-inside-1_3_2582)"/>
+
 <defs>
 <filter id="filter0_f_3_2582" x="418" y="-22" width="988" height="356" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
