@@ -103,8 +103,7 @@ const ChatMessage = ({ message }) => {
                                     {message?.reaction && (
                                         <div className={`absolute -bottom-3  ${isUser ? "right-0" : "left-0"}
                                             transition-all duration-200`}>
-                                            <span className="inline-flex items-center px-1.5 py-0.5 
-                                            bg-white shadow rounded-full text-xs border border-gray-300">
+                                            <span className={`inline-flex items-center px-1.5 py-0.5 shadow rounded-full text-xs border border-gray-300 ${theme === "dark" ? "bg-bg-dark-header text-white" : "bg-white"}`}>
                                                 {message.reaction}
                                             </span>
                                         </div>
@@ -129,7 +128,7 @@ const ChatMessage = ({ message }) => {
                 </div>
 
             </div>
-        </div>
+        </div >
     );
 };
 

@@ -13,13 +13,13 @@ const ChatPage = () => {
     const theme = useSettingsStore((s) => s.theme)
 
     const ChatSection = () => (
-        <div className="h-full bg-white shadow-md flex flex-col overflow-hidden">
+        <div className={`h-full shadow-md flex flex-col overflow-hidden ${theme === "light" ? "bg-white" : "bg-bg-dark-header"}`}>
             {/* Header */}
             <div className="relative h-[80px] w-full overflow-hidden flex-shrink-0">
                 <img
                     src={theme === "light" ? files.background_light_Without_text : files.bg_light_WithoutText_dark}
                     alt=""
-                    className="w-full h-full object-cover"
+                    className="absolute inset-0 w-full h-full object-cover block"
                 />
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
                     <h2 className={`text-4xl font-bold italic ${theme === "light" ? "text-slate-800" : "text-white"}`}>
@@ -46,7 +46,7 @@ const ChatPage = () => {
             <div className={`flex flex-1 ${!isSplit ? "px-4 pb-2" : ""}  overflow-hidden min-h-0 max-w-full`}>
                 {!isSplit ? (
                     /* SINGLE VIEW - CHAT ONLY */
-                    <div className="w-[750px] mx-auto bg-white rounded-xl shadow-md flex flex-col h-full overflow-hidden">
+                    <div className={`w-[750px] mx-auto ${theme === "light" ? "bg-white" : "bg-bg-dark-header"} rounded-xl shadow-md flex flex-col h-full overflow-hidden`}>
                         <ChatSection />
                     </div>
                 ) : (
@@ -71,7 +71,7 @@ const ChatPage = () => {
                         </div>
 
                         {/* RIGHT PANEL - PDF/SOURCE */}
-                        <div className="bg-white border-l overflow-hidden h-full flex-shrink-0" style={{ position: 'relative' }}>
+                        <div className={`border-l overflow-hidden h-full flex-shrink-0 ${theme === "light" ? "bg-white" : "bg-bg-dark-header"}`} style={{ position: 'relative' }}>
                             <RightPanel />
                         </div>
                     </Split>
